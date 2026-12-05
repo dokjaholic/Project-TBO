@@ -830,3 +830,11 @@ input[type="range"] {
 #video-section .page-header p {
   color: var(--bg-cream);
 }
+
+.foto-profil {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%; /* ubah ke 12px jika ingin bentuk kotak bersudut melengkung */
+  border: 3px solid #930500;
+}
