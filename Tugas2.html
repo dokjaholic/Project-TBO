@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFG, CFL &amp; Pemanfaatan TBO — Formal Language &amp; Automata</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">
+        <!-- Pixel Kim Dokja Logo SVG -->
+        <svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <!-- Rambut Hitam (Kim Dokja) -->
+          <rect x="5" y="1" width="6" height="1" fill="#1E1B2E"/>
+          <rect x="4" y="2" width="8" height="1" fill="#1E1B2E"/>
+          <rect x="3" y="3" width="10" height="2" fill="#1E1B2E"/>
+          <rect x="3" y="5" width="1" height="4" fill="#1E1B2E"/>
+          <rect x="12" y="5" width="1" height="4" fill="#1E1B2E"/>
+          <!-- Highlight Rambut -->
+          <rect x="5" y="2" width="2" height="1" fill="#3D3654"/>
+          <rect x="9" y="2" width="2" height="1" fill="#3D3654"/>
+
+          <!-- Wajah -->
+          <rect x="4" y="5" width="8" height="4" fill="#FFF0E5"/>
+          <rect x="5" y="9" width="6" height="1" fill="#FFF0E5"/>
+          <!-- Poni Depan -->
+          <rect x="4" y="5" width="1" height="1" fill="#1E1B2E"/>
+          <rect x="6" y="5" width="2" height="1" fill="#1E1B2E"/>
+          <rect x="10" y="5" width="2" height="1" fill="#1E1B2E"/>
+
+          <!-- Mata -->
+          <rect x="5" y="6" width="1" height="2" fill="#1E1B2E"/>
+          <rect x="10" y="6" width="1" height="2" fill="#1E1B2E"/>
+          <rect x="5" y="6" width="1" height="1" fill="#FFF8E7"/>
+          <rect x="10" y="6" width="1" height="1" fill="#FFF8E7"/>
+          <!-- Blush Pastel -->
+          <rect x="4" y="8" width="1" height="1" fill="#F2AEBC"/>
+          <rect x="11" y="8" width="1" height="1" fill="#F2AEBC"/>
+
+          <!-- Leher & Baju Dalam Hitam -->
+          <rect x="7" y="10" width="2" height="1" fill="#FFF0E5"/>
+          <rect x="6" y="11" width="4" height="4" fill="#1E1B2E"/>
+
+          <!-- White Coat Ikonik -->
+          <rect x="3" y="10" width="3" height="5" fill="#FFFFFF"/>
+          <rect x="10" y="10" width="3" height="5" fill="#FFFFFF"/>
+          <!-- Kerah & Bayangan Coat -->
+          <rect x="5" y="10" width="1" height="2" fill="#DCD7FA"/>
+          <rect x="10" y="10" width="1" height="2" fill="#DCD7FA"/>
+          <rect x="3" y="14" width="3" height="1" fill="#DCD7FA"/>
+          <rect x="10" y="14" width="3" height="1" fill="#DCD7FA"/>
+
+          <!-- Garis Tepi Bawah Coat -->
+          <rect x="2" y="11" width="1" height="4" fill="#930500"/>
+          <rect x="13" y="11" width="1" height="4" fill="#930500"/>
+          <rect x="3" y="15" width="10" height="1" fill="#930500"/>
+        </svg>
+      </span>
+      <span>Teori Bahasa dan Otomata</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="indexx.html">Computational Complexity</a></li>
+      <li><a href="Tugas2.html" class="active">CFG &amp; CFL</a></li>
+    </ul>
+
+    <a href="#cfg-section" class="btn-pixel">Mulai Belajar &rarr;</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section" id="home">
+    <div class="module-pill">FORMAL LANGUAGE &amp; AUTOMATA</div>
+    <h1 class="hero-title">CFG, CFL &amp; Pemanfaatan TBO</h1>
+    <p class="hero-subtitle">
+      Ayo kita mengenal <strong>Context-Free Grammar (CFG)</strong>, <strong>Context-Free Language (CFL)</strong>, mesin <strong>Pushdown Automaton (PDA)</strong>, serta pemanfaatan nyata Teori Bahasa Formal &amp; Automata di dunia komputasi modern bareng dokja yeyyy &gt;&lt;
+    </p>
+
+    <!-- Pixel Art Stage -->
+    <div class="pixel-stage">
+      <!-- Left Pixel Trees -->
+      <div class="scenery-left">
+        <svg width="170" height="120" viewBox="0 0 34 24" shape-rendering="crispEdges">
+          <rect x="6" y="3" width="10" height="2" fill="#9588EA"/>
+          <rect x="4" y="5" width="14" height="6" fill="#F2AEBC"/>
+          <rect x="5" y="4" width="12" height="2" fill="#9588EA"/>
+          <rect x="6" y="11" width="10" height="2" fill="#930500"/>
+          <rect x="10" y="13" width="3" height="7" fill="#930500"/>
+          <rect x="20" y="14" width="8" height="6" fill="#9588EA"/>
+          <rect x="21" y="13" width="6" height="2" fill="#F2AEBC"/>
+          <rect x="0" y="20" width="34" height="4" fill="#930500"/>
+        </svg>
+      </div>
+
+      <!-- Center Cute Pixel Mascot -->
+      <div class="mascot-wrapper">
+        <div class="speech-bubble">S &rarr; aSb | &epsilon; &hearts;</div>
+        <svg width="136" height="136" viewBox="0 0 18 18" shape-rendering="crispEdges">
+          <rect x="5" y="1" width="6" height="1" fill="#1E1B2E"/>
+          <rect x="4" y="2" width="8" height="1" fill="#1E1B2E"/>
+          <rect x="3" y="3" width="10" height="2" fill="#1E1B2E"/>
+          <rect x="3" y="5" width="1" height="4" fill="#1E1B2E"/>
+          <rect x="12" y="5" width="1" height="4" fill="#1E1B2E"/>
+          <rect x="5" y="2" width="2" height="1" fill="#3D3654"/>
+          <rect x="9" y="2" width="2" height="1" fill="#3D3654"/>
+
+          <rect x="4" y="5" width="8" height="4" fill="#FFF0E5"/>
+          <rect x="5" y="9" width="6" height="1" fill="#FFF0E5"/>
+          <rect x="4" y="5" width="1" height="1" fill="#1E1B2E"/>
+          <rect x="6" y="5" width="2" height="1" fill="#1E1B2E"/>
+          <rect x="10" y="5" width="2" height="1" fill="#1E1B2E"/>
+
+          <rect x="5" y="6" width="1" height="2" fill="#1E1B2E"/>
+          <rect x="10" y="6" width="1" height="2" fill="#1E1B2E"/>
+          <rect x="5" y="6" width="1" height="1" fill="#FFF8E7"/>
+          <rect x="10" y="6" width="1" height="1" fill="#FFF8E7"/>
+          <rect x="4" y="8" width="1" height="1" fill="#F2AEBC"/>
+          <rect x="11" y="8" width="1" height="1" fill="#F2AEBC"/>
+          <rect x="7" y="8" width="2" height="1" fill="#930500"/>
+
+          <rect x="7" y="10" width="2" height="1" fill="#FFF0E5"/>
+          <rect x="6" y="11" width="4" height="5" fill="#1E1B2E"/>
+
+          <rect x="4" y="11" width="2" height="5" fill="#FFFFFF"/>
+          <rect x="10" y="11" width="3" height="5" fill="#FFFFFF"/>
+          <rect x="5" y="11" width="1" height="2" fill="#DCD7FA"/>
+          <rect x="10" y="11" width="1" height="2" fill="#DCD7FA"/>
+          <rect x="4" y="15" width="2" height="1" fill="#DCD7FA"/>
+          <rect x="10" y="15" width="3" height="1" fill="#DCD7FA"/>
+
+          <rect x="4" y="16" width="9" height="1" fill="#930500"/>
+          <rect x="13" y="13" width="1" height="3" fill="#930500"/>
+
+          <rect x="1" y="10" width="3" height="1" fill="#930500"/>
+          <rect x="0" y="11" width="1" height="4" fill="#930500"/>
+          <rect x="1" y="15" width="3" height="1" fill="#930500"/>
+          <rect x="1" y="11" width="3" height="4" fill="#9588EA"/>
+          <rect x="2" y="12" width="2" height="2" fill="#FFF8E7"/>
+          <rect x="3" y="13" width="1" height="1" fill="#FFF0E5"/>
+
+          <rect x="12" y="11" width="2" height="2" fill="#FFFFFF"/>
+          <rect x="13" y="10" width="2" height="1" fill="#FFF0E5"/>
+          <rect x="14" y="9" width="1" height="1" fill="#930500"/>
+          <rect x="15" y="8" width="1" height="1" fill="#930500"/>
+          <rect x="16" y="7" width="1" height="1" fill="#930500"/>
+          <rect x="17" y="6" width="1" height="1" fill="#F2AEBC"/>
+        </svg>
+      </div>
+
+      <!-- Right Pixel Hill & Flag -->
+      <div class="scenery-right">
+        <svg width="170" height="120" viewBox="0 0 34 24" shape-rendering="crispEdges">
+          <rect x="20" y="3" width="1" height="9" fill="#930500"/>
+          <rect x="21" y="3" width="5" height="3" fill="#9588EA"/>
+          <rect x="21" y="4" width="4" height="1" fill="#F2AEBC"/>
+          <rect x="16" y="12" width="9" height="2" fill="#F2AEBC"/>
+          <rect x="13" y="14" width="15" height="3" fill="#F2AEBC"/>
+          <rect x="9" y="17" width="22" height="3" fill="#9588EA"/>
+          <rect x="0" y="20" width="34" height="4" fill="#930500"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Floating Quick-Jump Bar -->
+    <div class="quick-bar-container">
+      <div class="quick-bar" style="justify-content: space-between; width: 100%; gap: 0.8rem; flex-wrap: wrap;">
+        <a href="#cfg-section" class="btn-pixel btn-pink" style="padding: 0.45rem 0.95rem;">&larr; Materi 1: CFG &amp; CFL</a>
+        <a href="#pemanfaatan-section" class="btn-pixel" style="padding: 0.45rem 0.95rem;">Materi 2: Pemanfaatan TBO &rarr;</a>
+      </div>
+    </div>
+</header>
+
+
+  <!-- Pixel Terrain Wave Divider -->
+  <div class="terrain-divider">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path d="M0,30 L60,30 L60,15 L140,15 L140,35 L230,35 L230,10 L320,10 L320,28 L430,28 L430,12 L540,12 L540,32 L660,32 L660,14 L780,14 L780,30 L900,30 L900,12 L1020,12 L1020,28 L1120,28 L1120,16 L1200,16 L1200,60 L0,60 Z" fill="#F2AEBC"/>
+    </svg>
+  </div>
+
+  <div id="cfg-section" class="page-container">
+    <main class="page-container">
+      <div class="page-header">
+        <div class="module-pill">MATERI 1 &bull; CHOMSKY TYPE 2</div>
+        <h1>Context-Free Grammar &amp; Context-Free Language</h1>
+        <p style="max-width: 680px; margin: 0 auto;">
+          Pembahasan lengkap mengenai definisi CFG &amp; CFL, posisinya dalam Hierarki Chomsky, alasan keberadaannya, cara kerja aturan produksi, mesin pengenal Pushdown Automaton (PDA), serta contoh penerapannya.
+        </p>
+      </div>
+
+      <!-- Filter Tabs untuk Materi 1 -->
+      <div class="topic-nav">
+        <button class="topic-btn active" onclick="filterTopic('all', this)">Semua Topik</button>
+        <button class="topic-btn" onclick="filterTopic('cfg-what', this)">What &amp; Chomsky</button>
+        <button class="topic-btn" onclick="filterTopic('cfg-why', this)">Why</button>
+        <button class="topic-btn" onclick="filterTopic('cfg-how', this)">How</button>
+        <button class="topic-btn" onclick="filterTopic('cfg-pda', this)">Mesin Logic (PDA)</button>
+        <button class="topic-btn" onclick="filterTopic('cfg-examples', this)">Examples</button>
+      </div>
+
+      <!-- PART 1: WHAT & RELASI KLASIFIKASI CHOMSKY -->
+      <section class="material-section topic-card" id="cfg-what">
+        <span class="section-badge">PART 1 &bull; WHAT</span>
+        <h2>Apa itu CFG &amp; CFL? (+ Relasi dengan Klasifikasi Chomsky)</h2>
+
+        <div class="classes-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 1.2rem;">
+          <div class="class-card class-p">
+            <h3>CFG <span class="class-tag">Context-Free Grammar</span></h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              Tata bahasa formal yang seluruh aturan produksinya berbentuk <code>A &rarr; &alpha;</code>, di mana sisi kiri hanya berupa <strong>satu variabel non-terminal (A)</strong> dan dapat diganti dengan untai simbol apa pun (&alpha;) <strong>tanpa bergantung pada konteks</strong> simbol di kiri maupun kanannya.
+            </p>
+          </div>
+          <div class="class-card class-lavender-light" style="background-color: var(--lavender-light);">
+            <h3>CFL <span class="class-tag">Context-Free Language</span></h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              Himpunan seluruh untai (<em>string</em>) atau bahasa formal yang dapat <strong>dibangkitkan oleh suatu CFG</strong>—dan secara ekuivalen dapat <strong>dikenali oleh Pushdown Automaton (PDA)</strong>.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          <strong>Relasi dengan Klasifikasi (Hierarki) Chomsky:</strong> Noam Chomsky mengelompokkan bahasa formal ke dalam 4 tingkatan berdasarkan daya ekspresinya. <strong>CFG dan CFL berada pada Tipe 2 (Type-2)</strong>—lebih kuat daripada Bahasa Reguler (Tipe 3), namun lebih terbatas dibanding Bahasa Context-Sensitive (Tipe 1) dan Recursively Enumerable (Tipe 0).
+        </p>
+
+        <!-- Diagram Hierarki Chomsky -->
+        <div class="diagram-container">
+          <svg width="100%" height="240" viewBox="0 0 560 240" style="max-width: 540px;">
+            <!-- Type 0 -->
+            <rect x="20" y="10" width="520" height="220" rx="16" fill="#FFF8E7" stroke="#930500" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <text x="280" y="34" text-anchor="middle" font-family="Silkscreen, monospace" font-size="12" fill="#930500" font-weight="bold">TYPE 0: RECURSIVELY ENUMERABLE (TURING MACHINE)</text>
+
+            <!-- Type 1 -->
+            <rect x="60" y="48" width="440" height="168" rx="14" fill="#dcd7fa" stroke="#930500" stroke-width="2.5"/>
+            <text x="280" y="72" text-anchor="middle" font-family="Silkscreen, monospace" font-size="12" fill="#930500" font-weight="bold">TYPE 1: CONTEXT-SENSITIVE (LBA)</text>
+
+            <!-- Type 2 (Highlighted) -->
+            <rect x="105" y="88" width="350" height="114" rx="12" fill="#F2AEBC" stroke="#930500" stroke-width="3.5"/>
+            <text x="280" y="114" text-anchor="middle" font-family="Silkscreen, monospace" font-size="13" fill="#930500" font-weight="bold">&#9733; TYPE 2: CONTEXT-FREE (CFG / PDA) &#9733;</text>
+
+            <!-- Type 3 -->
+            <rect x="165" y="132" width="230" height="56" rx="10" fill="#FFF8E7" stroke="#930500" stroke-width="2.5"/>
+            <text x="280" y="157" text-anchor="middle" font-family="Silkscreen, monospace" font-size="12" fill="#930500" font-weight="bold">TYPE 3: REGULAR</text>
+            <text x="280" y="175" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#930500">(DFA / NFA / Regex)</text>
+          </svg>
+          <p style="font-size: 0.82rem; margin: 0.3rem 0 0; font-family: var(--font-mono);">
+            Relasi Inklusi Hierarki Chomsky: Type 3 (Regular) &sub; <strong>Type 2 (CFL)</strong> &sub; Type 1 &sub; Type 0
+          </p>
+        </div>
+
+        <div class="table-responsive">
+          <table class="pixel-table">
+            <thead>
+              <tr>
+                <th>Tipe Chomsky</th>
+                <th>Nama Bahasa</th>
+                <th>Bentuk Aturan Produksi</th>
+                <th>Mesin Pengenal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Type 3</strong></td>
+                <td>Regular Language</td>
+                <td><code>A &rarr; aB</code> atau <code>A &rarr; a</code></td>
+                <td>Finite Automaton (DFA / NFA)</td>
+              </tr>
+              <tr style="background-color: #fae1e6;">
+                <td><strong>Type 2 (Fokus)</strong></td>
+                <td><strong>Context-Free Language (CFL)</strong></td>
+                <td><code>A &rarr; &alpha;</code> (<code>A &isin; V</code>, <code>&alpha; &isin; (V &cup; T)*</code>)</td>
+                <td><strong>Pushdown Automaton (PDA)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Type 1</strong></td>
+                <td>Context-Sensitive Language</td>
+                <td><code>&alpha;A&beta; &rarr; &alpha;&gamma;&beta;</code> (<code>|&gamma;| &ge; 1</code>)</td>
+                <td>Linear Bounded Automaton (LBA)</td>
+              </tr>
+              <tr>
+                <td><strong>Type 0</strong></td>
+                <td>Recursively Enumerable</td>
+                <td><code>&alpha; &rarr; &beta;</code> (tanpa batasan panjang)</td>
+                <td>Turing Machine (TM)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PART 2: WHY -->
+      <section class="material-section topic-card" id="cfg-why">
+        <span class="section-badge">PART 2 &bull; WHY</span>
+        <h2>Mengapa CFG &amp; CFL Dibutuhkan?</h2>
+        <p>
+          Bahasa Reguler (Tipe 3) dan Finite Automata (DFA/NFA) hanya memiliki <strong>jumlah <em>state</em> yang terbatas</strong> dan tidak memiliki memori tambahan. Akibatnya, mesin reguler <strong>tidak mampu menghitung secara tak terbatas</strong> atau mencocokkan pasangan simbol yang bersarang.
+        </p>
+
+        <div class="highlight-callout">
+          <strong>Contoh Kegagalan Bahasa Reguler:</strong> DFA tidak bisa mengenali bahasa <code>L = { a<sup>n</sup>b<sup>n</sup> | n &ge; 1 }</code> atau memeriksa apakah tanda kurung seperti <code>(((())))</code> seimbang untuk kedalaman sembarang (dibuktikan dengan <em>Pumping Lemma</em>).
+        </div>
+
+        <div class="classes-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+          <div class="class-card class-p">
+            <h3>1. Struktur Rekursif &amp; Bersarang</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              Bahasa pemrograman penuh dengan struktur bersarang: blok <code>if { if { ... } }</code>, kurung matematika <code>((a+b)*c)</code>, dan tag HTML <code>&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;</code>. Semua ini membutuhkan CFG.
+            </p>
+          </div>
+          <div class="class-card class-np">
+            <h3>2. Standar Sintaks Compiler</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              Hampir seluruh spesifikasi sintaks bahasa pemrograman modern (Java, Python, C++) ditulis menggunakan notasi CFG seperti <strong>BNF (Backus-Naur Form)</strong>.
+            </p>
+          </div>
+          <div class="class-card class-nphard">
+            <h3>3. Efisien untuk Parsing</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              Berbeda dengan Type 1 atau Type 0 yang terlalu berat dihitung, CFL masih dapat di-<em>parse</em> secara efisien dalam waktu polinomial (bahkan <code>O(n)</code> untuk Deterministic CFL).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 3: HOW -->
+      <section class="material-section topic-card" id="cfg-how">
+        <span class="section-badge">PART 3 &bull; HOW</span>
+        <h2>Bagaimana Cara Kerja CFG?</h2>
+        <p>
+          Secara matematis, sebuah <strong>Context-Free Grammar</strong> didefinisikan sebagai <strong>4-tuple</strong>: <code>G = (V, T, P, S)</code>.
+        </p>
+
+        <div class="table-responsive">
+          <table class="pixel-table">
+            <thead>
+              <tr>
+                <th>Komponen</th>
+                <th>Nama</th>
+                <th>Fungsi dalam Grammar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>V</strong></td>
+                <td>Variables (Non-Terminal)</td>
+                <td>Himpunan hingga simbol sementara yang masih bisa dijabarkan lagi (biasanya huruf kapital: <code>S, A, B, E</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>T</strong></td>
+                <td>Terminals</td>
+                <td>Himpunan hingga simbol akhir penyusun string bahasa (huruf kecil/simbol: <code>a, b, 0, 1, +, (, )</code>). Syarat: <code>V &cap; T = &empty;</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>P</strong></td>
+                <td>Production Rules</td>
+                <td>Kumpulan aturan penggantian berbentuk <code>A &rarr; &alpha;</code> yang menentukan bagaimana variabel berubah menjadi kombinasi simbol lain.</td>
+              </tr>
+              <tr>
+                <td><strong>S</strong></td>
+                <td>Start Symbol</td>
+                <td>Satu variabel khusus (<code>S &isin; V</code>) yang menjadi titik awal dimulainya proses penurunan string.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin-top: 1rem;">
+          <strong>Alur Pembangkitan String (Derivasi &amp; Parse Tree):</strong>
+        </p>
+        <div class="classes-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+          <div class="class-card class-p">
+            <h3>1. Derivasi (Penurunan)</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              Dimulai dari <code>S</code>, kita mengganti variabel non-terminal menggunakan aturan di <code>P</code> hingga hanya tersisa simbol terminal. Jika selalu mengganti variabel paling kiri disebut <strong>Leftmost Derivation</strong>, jika paling kanan disebut <strong>Rightmost Derivation</strong>.
+            </p>
+          </div>
+          <div class="class-card class-npcomplete">
+            <h3>2. Parse Tree (Pohon Penurunan)</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              Representasi grafis dari derivasi. Akar pohon adalah <code>S</code>, simpul dalam adalah non-terminal, dan daun-daun (dibaca dari kiri ke kanan) membentuk string hasil. Jika 1 string punya &gt;1 <em>parse tree</em> berbeda, CFG tersebut bersifat <strong>Ambigu</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 4: MESIN LOGIC (PDA: WHAT & HOW) -->
+      <section class="material-section topic-card" id="cfg-pda">
+        <span class="section-badge">PART 4 &bull; MESIN LOGIC</span>
+        <h2>Pushdown Automaton (PDA): What &amp; How</h2>
+
+        <div class="highlight-callout">
+          <strong>WHAT (Apa itu PDA?):</strong> <strong>Pushdown Automaton (PDA)</strong> adalah mesin komputasi abstrak yang mengenali Context-Free Language. Sederhananya: <strong>PDA = Finite Automaton (NFA) + Memori Stack (Tumpukan) tak terbatas</strong> berprinsip <em>LIFO (Last In, First Out)</em>.
+        </div>
+
+        <p>
+          <strong>HOW (Bagaimana Cara Kerja PDA?):</strong> PDA didefinisikan sebagai <strong>7-tuple</strong>: <code>M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, Z<sub>0</sub>, F)</code>, di mana <code>Q</code> (himpunan state), <code>&Sigma;</code> (alfabet input), <code>&Gamma;</code> (alfabet stack), <code>&delta;</code> (fungsi transisi), <code>q<sub>0</sub></code> (state awal), <code>Z<sub>0</sub></code> (simbol dasar stack), dan <code>F</code> (himpunan final state).
+        </p>
+
+        <div class="classes-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 1.2rem;">
+          <div class="class-card class-p">
+            <h3>1. Baca Input &amp; Top Stack</h3>
+            <p style="font-size: 0.88rem; margin-bottom: 0;">
+              Pada setiap langkah, PDA melihat 3 hal sekaligus: <em>state</em> saat ini, simbol input yang dibaca, dan simbol teratas di <em>stack</em>.
+            </p>
+          </div>
+          <div class="class-card class-np">
+            <h3>2. Operasi Stack</h3>
+            <p style="font-size: 0.88rem; margin-bottom: 0;">
+              PDA lalu berpindah <em>state</em> sambil melakukan <strong>PUSH</strong> (tumpuk simbol baru), <strong>POP</strong> (ambil/hapus simbol teratas), atau membiarkan stack tetap.
+            </p>
+          </div>
+          <div class="class-card class-nphard">
+            <h3>3. Kondisi Diterima</h3>
+            <p style="font-size: 0.88rem; margin-bottom: 0;">
+              String dinyatakan <strong>ACCEPTED</strong> jika seluruh input habis terbaca dan PDA berhenti di <em>Final State (F)</em> atau <em>Stack Kosong</em>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Simulator Interaktif PDA -->
+        <div class="simulator-box">
+          <h3 style="font-family: var(--font-pixel); font-size: 1rem; margin-bottom: 0.3rem;">
+            &#9881; Simulator Interaktif PDA untuk L = { a<sup>n</sup>b<sup>n</sup> | n &ge; 1 }
+          </h3>
+          <p style="font-size: 0.88rem; margin-bottom: 0.8rem;">
+            Coba masukkan string seperti <code>aabb</code>, <code>aaabbb</code>, atau string salah seperti <code>aab</code> / <code>aba</code> untuk melihat bagaimana <strong>Stack</strong> PDA bekerja (Push saat baca <code>a</code>, Pop saat baca <code>b</code>):
+          </p>
+
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem;">
+            <input
+              type="text"
+              id="pdaInput"
+              value="aabb"
+              placeholder="Contoh: aabb"
+              style="padding: 0.5rem 0.8rem; border: 2px solid #930500; border-radius: 8px; font-family: var(--font-mono); font-size: 0.95rem; background: #FFF8E7; color: #930500; width: 200px;"
+            />
+            <button class="btn-pixel" onclick="runPDASimulator()" style="padding: 0.45rem 1rem; cursor: pointer;">
+              Jalankan PDA &rarr;
+            </button>
+          </div>
+
+          <div id="pdaResult" style="font-family: var(--font-mono); font-size: 0.85rem;"></div>
+        </div>
+      </section>
+
+      <!-- PART 5: EXAMPLES -->
+      <section class="material-section topic-card" id="cfg-examples">
+        <span class="section-badge">PART 5 &bull; EXAMPLES</span>
+        <h2>Contoh Context-Free Grammar &amp; Language</h2>
+        <p>
+          Berikut empat contoh klasik CFG beserta bahasa (CFL) dan derivasi string yang dihasilkannya:
+        </p>
+
+        <div class="classes-grid">
+          <!-- Contoh 1 -->
+          <div class="class-card class-p">
+            <h3>1. Bahasa a<sup>n</sup>b<sup>n</sup> <span class="class-tag">n &ge; 1</span></h3>
+            <p style="font-size: 0.88rem;">
+              <strong>Aturan Produksi:</strong><br/>
+              <code>S &rarr; aSb | ab</code>
+            </p>
+            <p style="font-size: 0.84rem; margin-bottom: 0; font-family: var(--font-mono);">
+              <strong>Derivasi "aaabbb":</strong><br/>
+              S &rArr; aSb &rArr; aaSbb &rArr; aaabbb
+            </p>
+          </div>
+
+          <!-- Contoh 2 -->
+          <div class="class-card class-np">
+            <h3>2. Tanda Kurung Seimbang <span class="class-tag">Balanced</span></h3>
+            <p style="font-size: 0.88rem;">
+              <strong>Aturan Produksi:</strong><br/>
+              <code>S &rarr; (S) | SS | &epsilon;</code>
+            </p>
+            <p style="font-size: 0.84rem; margin-bottom: 0; font-family: var(--font-mono);">
+              <strong>Derivasi "(()())":</strong><br/>
+              S &rArr; (S) &rArr; (SS) &rArr; ((S)(S)) &rArr; (()())
+            </p>
+          </div>
+
+          <!-- Contoh 3 -->
+          <div class="class-card class-nphard">
+            <h3>3. Palindrom Biner <span class="class-tag">Simetris</span></h3>
+            <p style="font-size: 0.88rem;">
+              <strong>Aturan Produksi:</strong><br/>
+              <code>S &rarr; 0S0 | 1S1 | 0 | 1 | &epsilon;</code>
+            </p>
+            <p style="font-size: 0.84rem; margin-bottom: 0; font-family: var(--font-mono);">
+              <strong>Derivasi "10101":</strong><br/>
+              S &rArr; 1S1 &rArr; 10S01 &rArr; 10101
+            </p>
+          </div>
+
+          <!-- Contoh 4 -->
+          <div class="class-card class-npcomplete">
+            <h3>4. Ekspresi Aritmetika <span class="class-tag">Compiler</span></h3>
+            <p style="font-size: 0.88rem;">
+              <strong>Aturan Produksi:</strong><br/>
+              <code>E &rarr; E + T | T</code><br/>
+              <code>T &rarr; T * F | F</code><br/>
+              <code>F &rarr; (E) | id</code>
+            </p>
+            <p style="font-size: 0.84rem; margin-bottom: 0; font-family: var(--font-mono);">
+              <strong>Contoh Valid:</strong> <code>id + id * id</code>, <code>(id + id) * id</code>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Navigation Materi 1 -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <a href="#home" class="btn-pixel btn-pink">&larr; Kembali ke Atas</a>
+        <a href="#pemanfaatan-section" class="btn-pixel">Lanjut ke Materi 2: Pemanfaatan TBO &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       PAGE 3: MATERI 2 — PEMANFAATAN TEORI BAHASA FORMAL & AUTOMATA
+       ========================================================= -->
+  <div id="pemanfaatan-section" class="page-container">
+    <main class="page-container">
+      <div class="page-header">
+        <div class="module-pill">MATERI 2 &bull; REAL-WORLD IMPACT</div>
+        <h1>Pemanfaatan Teori Bahasa Formal &amp; Automata</h1>
+        <p style="max-width: 680px; margin: 0 auto;">
+          Teori Bahasa Formal dan Automata (TBO) bukan sekadar teori matematika di atas kertas—konsep ini menjadi mesin penggerak di balik berbagai teknologi perangkat lunak, perangkat keras, hingga kecerdasan buatan yang kita gunakan setiap hari.
+        </p>
+      </div>
+
+      <section class="material-section">
+        <span class="section-badge">APLIKASI UTAMA</span>
+        <h2>6 Bidang Utama Penerapan TBO di Dunia Nyata</h2>
+
+        <div class="classes-grid">
+          <!-- Aplikasi 1 -->
+          <div class="class-card class-p">
+            <h3>1. Compiler &amp; Interpreter <span class="class-tag">FA &amp; CFG</span></h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              Tahap <strong>Lexical Analysis</strong> menggunakan <em>Finite Automata &amp; Regex</em> untuk memecah kode menjadi token (keyword, angka, operator), sedangkan tahap <strong>Syntax Analysis (Parser)</strong> menggunakan <em>CFG &amp; PDA</em> untuk memvalidasi tata bahasa kode dan membentuk <em>Parse Tree / AST</em>.
+            </p>
+          </div>
+
+          <!-- Aplikasi 2 -->
+          <div class="class-card class-np">
+            <h3>2. Pencarian Teks &amp; Validasi <span class="class-tag">Regex / DFA</span></h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              Fitur <em>Find &amp; Replace</em> di VS Code, mesin pencari, hingga validasi format input formulir web (email, nomor telepon, NIM, kekuatan kata sandi) seluruhnya ditenagai oleh <strong>Regular Expression</strong> yang dieksekusi sebagai NFA/DFA.
+            </p>
+          </div>
+
+          <!-- Aplikasi 3 -->
+          <div class="class-card class-nphard">
+            <h3>3. NLP &amp; Kecerdasan Buatan <span class="class-tag">CFG &amp; PCFG</span></h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              Dalam <em>Natural Language Processing</em>, variasi CFG seperti <strong>Probabilistic CFG (PCFG)</strong> digunakan untuk menganalisis struktur kalimat bahasa manusia, penerjemah mesin, pemeriksa tata bahasa (<em>grammar checker</em>), dan pemahaman perintah pada asisten virtual.
+            </p>
+          </div>
+
+          <!-- Aplikasi 4 -->
+          <div class="class-card class-npcomplete">
+            <h3>4. Sistem Tertanam &amp; Hardware <span class="class-tag">FSM</span></h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              <strong>Finite State Machine (FSM)</strong> menjadi dasar perancangan rangkaian digital sekuensial dan sistem kontrol otomatis seperti lampu lalu lintas, lift, mesin ATM, mesin penjual otomatis (<em>vending machine</em>), hingga unit kontrol (Control Unit) pada prosesor CPU.
+            </p>
+          </div>
+
+          <!-- Aplikasi 5 -->
+          <div class="class-card class-p">
+            <h3>5. Jaringan &amp; Keamanan Siber <span class="class-tag">FSM &amp; Pattern</span></h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              Protokol komunikasi seperti <strong>TCP/IP</strong> dimodelkan sebagai transisi state (<code>LISTEN &rarr; SYN-RCVD &rarr; ESTABLISHED</code>). Selain itu, <em>Firewall</em> dan <em>Intrusion Detection System (IDS)</em> memakai automata untuk mendeteksi pola serangan siber secara <em>real-time</em>.
+            </p>
+          </div>
+
+          <!-- Aplikasi 6 -->
+          <div class="class-card class-np">
+            <h3>6. Game AI &amp; Desain UI/UX <span class="class-tag">State Machine</span></h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              Perilaku karakter musuh (NPC) dalam video game diatur dengan FSM (<code>Idle &rarr; Patrol &rarr; Chase &rarr; Attack</code>). Di pengembangan web/aplikasi, <em>Statechart</em> (seperti XState) memakai prinsip automata agar alur halaman dan tombol tidak pernah macet pada kondisi yang tidak valid.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabel Ringkasan Pemetaan Konsep -> Teknologi -->
+      <section class="material-section">
+        <span class="section-badge">RINGKASAN PEMETAAN</span>
+        <h2>Hubungan Konsep TBO dengan Teknologi Modern</h2>
+
+        <div class="table-responsive">
+          <table class="pixel-table">
+            <thead>
+              <tr>
+                <th>Konsep TBO</th>
+                <th>Peran Utama</th>
+                <th>Contoh Teknologi Nyata</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Finite Automata &amp; Regex (Type 3)</strong></td>
+                <td>Pencocokan pola cepat &amp; kontrol status terbatas</td>
+                <td>Regex Engine, Lexer (Flex), TCP State Diagram, Lampu Lalu Lintas, NPC Game</td>
+              </tr>
+              <tr>
+                <td><strong>CFG &amp; Pushdown Automaton (Type 2)</strong></td>
+                <td>Validasi struktur bersarang &amp; parsing hierarkis</td>
+                <td>Parser Compiler (Yacc/Bison/ANTLR), HTML/XML/JSON Parser, Grammar Checker</td>
+              </tr>
+              <tr>
+                <td><strong>Turing Machine &amp; Kompleksitas (Type 0)</strong></td>
+                <td>Batas komputabilitas &amp; analisis efisiensi algoritma</td>
+                <td>Arsitektur Komputer Modern, Kriptografi (RSA), Optimasi Rute &amp; AI</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="highlight-callout">
+          <strong>Kesimpulan:</strong> Memahami Teori Bahasa Formal dan Automata melatih cara berpikir abstrak dan sistematis—membantu kita merancang algoritma yang tepat, memilih model mesin yang efisien sesuai kompleksitas masalah, serta memahami cara kerja komputer dari level paling fundamental.
+        </div>
+      </section>
+
+      <!-- Bottom Navigation -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <a href="#cfg-section" class="btn-pixel btn-pink">&larr; Kembali ke Materi 1 (CFG &amp; CFL)</a>
+        <a href="#home" class="btn-pixel">Kembali ke Atas &uarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>Terima Kasih sudah membaca sampai akhir, love u all</p>
+  </footer>
+
+  <script>
+    // Topic Filter Tabs (Materi 1: CFG & CFL)
+    function filterTopic(sectionId, btn) {
+      document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.topic-card').forEach(sec => {
+        if (sectionId === 'all' || sec.id === sectionId) {
+          sec.style.display = 'block';
+        } else {
+          sec.style.display = 'none';
+        }
+      });
+    }
+
+    // Simulator PDA Interaktif untuk L = { a^n b^n | n >= 1 }
+    function runPDASimulator() {
+      const input = document.getElementById('pdaInput').value.trim();
+      const output = document.getElementById('pdaResult');
+
+      if (!input) {
+        output.innerHTML = `<div style="padding: 0.7rem; background: #fae1e6; border: 2px solid #930500; border-radius: 8px;">Masukkan minimal 1 karakter (gunakan huruf <strong>a</strong> dan <strong>b</strong>).</div>`;
+        return;
+      }
+
+      let stack = ['Z0'];
+      let state = 'q0';
+      let steps = [];
+      let rejected = false;
+      let reason = '';
+
+      steps.push(`Awal &rarr; State: <strong>${state}</strong> | Stack: [${stack.join(', ')}]`);
+
+      for (let i = 0; i < input.length; i++) {
+        const ch = input[i];
+
+        if (ch === 'a') {
+          if (state === 'q0') {
+            stack.push('A');
+            steps.push(`Baca '<strong>a</strong>' &rarr; PUSH 'A' | State: <strong>q0</strong> | Stack: [${stack.join(', ')}]`);
+          } else {
+            rejected = true;
+            reason = `Huruf 'a' muncul setelah huruf 'b' (melanggar pola aⁿbⁿ).`;
+            break;
+          }
+        } else if (ch === 'b') {
+          if ((state === 'q0' || state === 'q1') && stack[stack.length - 1] === 'A') {
+            state = 'q1';
+            stack.pop();
+            steps.push(`Baca '<strong>b</strong>' &rarr; POP 'A'  | State: <strong>q1</strong> | Stack: [${stack.join(', ')}]`);
+          } else {
+            rejected = true;
+            reason = `Tidak ada 'A' tersisa di stack untuk dipasangkan dengan 'b'.`;
+            break;
+          }
+        } else {
+          rejected = true;
+          reason = `Simbol '${ch}' tidak termasuk alfabet {a, b}.`;
+          break;
+        }
+      }
+
+      let accepted = false;
+      if (!rejected && state === 'q1' && stack.length === 1 && stack[0] === 'Z0') {
+        state = 'qf';
+        accepted = true;
+        steps.push(`Input habis &amp; Top Stack = Z0 &rarr; Pindah ke <strong>qf (Final State)</strong>`);
+      } else if (!rejected) {
+        reason = stack.length > 1
+          ? `Masih tersisa ${stack.length - 1} simbol 'A' di stack (jumlah 'a' lebih banyak dari 'b').`
+          : `String tidak mengandung pasangan 'a' dan 'b' yang valid.`;
+      }
+
+      const statusBadge = accepted
+        ? `<div style="padding: 0.6rem 0.9rem; background: #dcd7fa; border: 2px solid #930500; border-radius: 8px; margin-bottom: 0.7rem;"><strong>&#10004; ACCEPTED:</strong> String "<code>${input}</code>" termasuk dalam CFL <code>L = { a<sup>n</sup>b<sup>n</sup> | n &ge; 1 }</code>!</div>`
+        : `<div style="padding: 0.6rem 0.9rem; background: #F2AEBC; border: 2px solid #930500; border-radius: 8px; margin-bottom: 0.7rem;"><strong>&#10008; REJECTED:</strong> ${reason}</div>`;
+
+      output.innerHTML = statusBadge + `
+        <div style="background: #FFF8E7; border: 2px solid #930500; border-radius: 8px; padding: 0.8rem; line-height: 1.6;">
+          ${steps.map((s, idx) => `<div>${idx}. ${s}</div>`).join('')}
+        </div>
+      `;
+    }
+
+    // Jalankan simulator otomatis saat halaman dimuat
+    runPDASimulator();
+  </script>
+</body>
+</html>

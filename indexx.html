@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computational Complexity — Home & Profile</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">
+        <!-- Pixel Ghost Logo SVG -->
+        <svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <!-- Rambut Hitam (Kim Dokja) -->
+          <rect x="5" y="1" width="6" height="1" fill="#1E1B2E"/>
+          <rect x="4" y="2" width="8" height="1" fill="#1E1B2E"/>
+          <rect x="3" y="3" width="10" height="2" fill="#1E1B2E"/>
+          <rect x="3" y="5" width="1" height="4" fill="#1E1B2E"/>
+          <rect x="12" y="5" width="1" height="4" fill="#1E1B2E"/>
+          <!-- Highlight Rambut -->
+          <rect x="5" y="2" width="2" height="1" fill="#3D3654"/>
+          <rect x="9" y="2" width="2" height="1" fill="#3D3654"/>
+
+          <!-- Wajah -->
+          <rect x="4" y="5" width="8" height="4" fill="#FFF0E5"/>
+          <rect x="5" y="9" width="6" height="1" fill="#FFF0E5"/>
+          <!-- Poni Depan -->
+          <rect x="4" y="5" width="1" height="1" fill="#1E1B2E"/>
+          <rect x="6" y="5" width="2" height="1" fill="#1E1B2E"/>
+          <rect x="10" y="5" width="2" height="1" fill="#1E1B2E"/>
+
+          <!-- Mata -->
+          <rect x="5" y="6" width="1" height="2" fill="#1E1B2E"/>
+          <rect x="10" y="6" width="1" height="2" fill="#1E1B2E"/>
+          <rect x="5" y="6" width="1" height="1" fill="#FFF8E7"/>
+          <rect x="10" y="6" width="1" height="1" fill="#FFF8E7"/>
+          <!-- Blush Pastel -->
+          <rect x="4" y="8" width="1" height="1" fill="#F2AEBC"/>
+          <rect x="11" y="8" width="1" height="1" fill="#F2AEBC"/>
+
+          <!-- Leher & Baju Dalam Hitam -->
+          <rect x="7" y="10" width="2" height="1" fill="#FFF0E5"/>
+          <rect x="6" y="11" width="4" height="4" fill="#1E1B2E"/>
+
+          <!-- White Coat Ikonik -->
+          <rect x="3" y="10" width="3" height="5" fill="#FFFFFF"/>
+          <rect x="10" y="10" width="3" height="5" fill="#FFFFFF"/>
+          <!-- Kerah & Bayangan Coat -->
+          <rect x="5" y="10" width="1" height="2" fill="#DCD7FA"/>
+          <rect x="10" y="10" width="1" height="2" fill="#DCD7FA"/>
+          <rect x="3" y="14" width="3" height="1" fill="#DCD7FA"/>
+          <rect x="10" y="14" width="3" height="1" fill="#DCD7FA"/>
+
+          <!-- Garis Tepi Bawah Coat -->
+          <rect x="2" y="11" width="1" height="4" fill="#930500"/>
+          <rect x="13" y="11" width="1" height="4" fill="#930500"/>
+          <rect x="3" y="15" width="10" height="1" fill="#930500"/>
+        </svg>
+      </span>
+      <span>Teori Bahasa dan Otomata</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="indexx.html"class="active">Computational Complexity </a></li>
+      <li><a href="Tugas2.html">CFG & CFL </a></li>
+    </ul>
+
+
+    <a href="#material-section" class="btn-pixel">Mulai Belajar &rarr;</a>
+  </nav>
+
+  <!-- Hero Section (Inspired by Pixo Pixel Aesthetic) -->
+  <header class="hero-section" id="home">
+    <div class="module-pill">FORMAL LANGUAGE &amp; AUTOMATA </div>
+    <h1 class="hero-title">Computational Complexity</h1>
+    <p class="hero-subtitle">
+      Ayo kita mengenal dan mengeksplorasi efisiensi waktu & ruang, batasan mesin Turing, serta kelas-kelas kompleksitas fundamental: <strong>P, NP, NP-Hard, dan NP-Complete</strong> lebih dalam bersama dokja yeyyy ><. 
+
+    <!-- Pixel Art Stage -->
+    <div class="pixel-stage">
+      <!-- Left Pixel Trees -->
+      <div class="scenery-left">
+        <svg width="170" height="120" viewBox="0 0 34 24" shape-rendering="crispEdges">
+          <!-- Canopy -->
+          <rect x="6" y="3" width="10" height="2" fill="#9588EA"/>
+          <rect x="4" y="5" width="14" height="6" fill="#F2AEBC"/>
+          <rect x="5" y="4" width="12" height="2" fill="#9588EA"/>
+          <rect x="6" y="11" width="10" height="2" fill="#930500"/>
+          <!-- Trunk -->
+          <rect x="10" y="13" width="3" height="7" fill="#930500"/>
+          <!-- Small bush -->
+          <rect x="20" y="14" width="8" height="6" fill="#9588EA"/>
+          <rect x="21" y="13" width="6" height="2" fill="#F2AEBC"/>
+          <!-- Ground -->
+          <rect x="0" y="20" width="34" height="4" fill="#930500"/>
+        </svg>
+      </div>
+
+      <!-- Center Cute Pixel Mascot -->
+      <div class="mascot-wrapper">
+        <div class="speech-bubble">O(n<sup>k</sup>) &hearts;</div>
+        <svg width="136" height="136" viewBox="0 0 18 18" shape-rendering="crispEdges">
+          <!-- Rambut Hitam (Kim Dokja) -->
+          <rect x="5" y="1" width="6" height="1" fill="#1E1B2E"/>
+          <rect x="4" y="2" width="8" height="1" fill="#1E1B2E"/>
+          <rect x="3" y="3" width="10" height="2" fill="#1E1B2E"/>
+          <rect x="3" y="5" width="1" height="4" fill="#1E1B2E"/>
+          <rect x="12" y="5" width="1" height="4" fill="#1E1B2E"/>
+          <!-- Highlight Rambut -->
+          <rect x="5" y="2" width="2" height="1" fill="#3D3654"/>
+          <rect x="9" y="2" width="2" height="1" fill="#3D3654"/>
+
+          <!-- Wajah -->
+          <rect x="4" y="5" width="8" height="4" fill="#FFF0E5"/>
+          <rect x="5" y="9" width="6" height="1" fill="#FFF0E5"/>
+          <!-- Poni Depan -->
+          <rect x="4" y="5" width="1" height="1" fill="#1E1B2E"/>
+          <rect x="6" y="5" width="2" height="1" fill="#1E1B2E"/>
+          <rect x="10" y="5" width="2" height="1" fill="#1E1B2E"/>
+
+          <!-- Mata & Ekspresi -->
+          <rect x="5" y="6" width="1" height="2" fill="#1E1B2E"/>
+          <rect x="10" y="6" width="1" height="2" fill="#1E1B2E"/>
+          <rect x="5" y="6" width="1" height="1" fill="#FFF8E7"/>
+          <rect x="10" y="6" width="1" height="1" fill="#FFF8E7"/>
+          <!-- Blush Pastel -->
+          <rect x="4" y="8" width="1" height="1" fill="#F2AEBC"/>
+          <rect x="11" y="8" width="1" height="1" fill="#F2AEBC"/>
+          <!-- Senyum Kecil -->
+          <rect x="7" y="8" width="2" height="1" fill="#930500"/>
+
+          <!-- Leher & Baju Dalam Hitam -->
+          <rect x="7" y="10" width="2" height="1" fill="#FFF0E5"/>
+          <rect x="6" y="11" width="4" height="5" fill="#1E1B2E"/>
+
+          <!-- White Coat Ikonik -->
+          <rect x="4" y="11" width="2" height="5" fill="#FFFFFF"/>
+          <rect x="10" y="11" width="3" height="5" fill="#FFFFFF"/>
+          <!-- Kerah & Bayangan Lavender -->
+          <rect x="5" y="11" width="1" height="2" fill="#DCD7FA"/>
+          <rect x="10" y="11" width="1" height="2" fill="#DCD7FA"/>
+          <rect x="4" y="15" width="2" height="1" fill="#DCD7FA"/>
+          <rect x="10" y="15" width="3" height="1" fill="#DCD7FA"/>
+
+          <!-- Garis Bawah Coat -->
+          <rect x="4" y="16" width="9" height="1" fill="#930500"/>
+          <rect x="13" y="13" width="1" height="3" fill="#930500"/>
+
+          <!-- Tangan Kiri Memegang Buku Materi -->
+          <rect x="1" y="10" width="3" height="1" fill="#930500"/>
+          <rect x="0" y="11" width="1" height="4" fill="#930500"/>
+          <rect x="1" y="15" width="3" height="1" fill="#930500"/>
+          <rect x="1" y="11" width="3" height="4" fill="#9588EA"/>
+          <rect x="2" y="12" width="2" height="2" fill="#FFF8E7"/>
+          <rect x="3" y="13" width="1" height="1" fill="#FFF0E5"/>
+
+          <!-- Tangan Kanan Terangkat Memegang Pointer Mengajar -->
+          <rect x="12" y="11" width="2" height="2" fill="#FFFFFF"/>
+          <rect x="13" y="10" width="2" height="1" fill="#FFF0E5"/>
+          <!-- Tongkat Pointer -->
+          <rect x="14" y="9" width="1" height="1" fill="#930500"/>
+          <rect x="15" y="8" width="1" height="1" fill="#930500"/>
+          <rect x="16" y="7" width="1" height="1" fill="#930500"/>
+          <rect x="17" y="6" width="1" height="1" fill="#F2AEBC"/>
+        </svg>
+      </div>
+
+      <!-- Right Pixel Hill & Flag -->
+      <div class="scenery-right">
+        <svg width="170" height="120" viewBox="0 0 34 24" shape-rendering="crispEdges">
+          <!-- Flag pole -->
+          <rect x="20" y="3" width="1" height="9" fill="#930500"/>
+          <rect x="21" y="3" width="5" height="3" fill="#9588EA"/>
+          <rect x="21" y="4" width="4" height="1" fill="#F2AEBC"/>
+          <!-- Hill -->
+          <rect x="16" y="12" width="9" height="2" fill="#F2AEBC"/>
+          <rect x="13" y="14" width="15" height="3" fill="#F2AEBC"/>
+          <rect x="9" y="17" width="22" height="3" fill="#9588EA"/>
+          <!-- Ground -->
+          <rect x="0" y="20" width="34" height="4" fill="#930500"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Floating Quick-Jump Bar -->
+    <div class="quick-bar-container">
+      <div class="quick-bar">
+        <span class="quick-bar-text">
+          <span>&#10022;</span>
+          <span>yukks liat video penjelasannya disini</span>
+        </span>
+        <a href="#video-section" class="btn-pixel btn-pink" style="padding: 0.45rem 0.95rem;">Nonton Sekarang &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pixel Terrain Wave Divider -->
+  <div class="terrain-divider">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path d="M0,30 L60,30 L60,15 L140,15 L140,35 L230,35 L230,10 L320,10 L320,28 L430,28 L430,12 L540,12 L540,32 L660,32 L660,14 L780,14 L780,30 L900,30 L900,12 L1020,12 L1020,28 L1120,28 L1120,16 L1200,16 L1200,60 L0,60 Z" fill="#F2AEBC"/>
+    </svg>
+  </div>
+
+  <div id="video-section" class="page-container">
+    <main class="page-container">
+      <div class="page-header">
+        <div class="module-pill">PAGE 2 &bull; MEDIA PRESENTASI</div>
+        <h1>Video Pembelajaran</h1>
+      </div>
+
+      <!-- Retro Window Video Frame -->
+      <section class="video-showcase">
+        <div class="window-topbar">
+          <div class="window-dots">
+            <span class="dot dot-crimson"></span>
+            <span class="dot dot-pink"></span>
+            <span class="dot dot-cream"></span>
+          </div>
+          <span id="videoTitleBar">SUDAH SIAP MENGENAL KOMPLEKSITAS KOMPUTASI</span>
+        </div>
+
+        <!-- Video Screen Area -->
+        <div class="video-wrapper" id="videoContainer">
+          <!--
+            CARA MENARUH VIDEO PERMANEN DI KODE:
+            Hapus div .video-placeholder di bawah ini, lalu aktifkan salah satu tag berikut:
+
+            1. Untuk video lokal (taruh file video di folder assets/video.mp4):
+            <video controls src="assets/video.mp4"></video>
+
+            2. Untuk video YouTube (ganti VIDEO_ID):
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe>
+          -->
+          <iframe
+              src="https://drive.google.com/file/d/1-gD10Ca2K0Ofp2ohRNqIsuxEVvJH2Hab/preview"
+              allow="autoplay"
+              allowfullscreen>
+          </iframe>
+        </div>
+
+      </section>
+
+      <!-- Bottom Page Navigation -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <a href="#home" class="btn-pixel btn-pink">&larr; Back to Home &amp; Profile</a>
+        <a href="#material-section" class="btn-pixel">Continue to Course Materials &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <div id="material-section" class="page-container">
+    <main class="page-container">
+      <div class="page-header">
+        <div class="module-pill">PAGE 3 &bull; NOTES</div>
+        <h1>Computational Complexity</h1>
+        <p style="max-width: 680px; margin: 0 auto;">
+          Uraian komprehensif mengenai batasan sumber daya komputasi, pengukuran asimtotik, keterkaitan dengan Bahasa Formal & Automata, serta kelas-kelas kompleksitas utama. 
+        </p>
+      </div>
+
+      <!-- Quick Filter / Jump Tabs -->
+      <div class="topic-nav">
+        <button class="topic-btn active" onclick="filterTopic('all', this)">Semua Topic</button>
+        <button class="topic-btn" onclick="filterTopic('sec1', this)">Apa itu?</button>
+        <button class="topic-btn" onclick="filterTopic('sec2', this)">Bagaimana mengukurnya?</button>
+        <button class="topic-btn" onclick="filterTopic('sec3', this)">Link Automata</button>
+        <button class="topic-btn" onclick="filterTopic('sec4', this)">P, NP, NP-Hard &amp; NP-Complete</button>
+      </div>
+
+      <!-- =========================================================
+          SECTION 3.1: WHAT IS COMPUTATIONAL COMPLEXITY?
+          ========================================================= -->
+      <section class="material-section topic-card" id="sec1">
+        <span class="section-badge">PART 1</span>
+        <h2>Apa itu Kompleksitas Komputasi?</h2>
+        <p>
+          <strong>Teori Kompleksitas Komputasi</strong> adalah cabang ilmu komputer teoretis yang mengelompokkan berbagai masalah komputasi berdasarkan tingkat kesulitan inherennya serta jumlah sumber daya minimum yang dibutuhkan untuk menyelesaikannya secara algoritmik.
+        </p>
+        <p>
+          Berbeda dengan <em>Teori Komputabilitas</em>—yang mempertanyakan <strong>"Apakah suatu masalah dapat diselesaikan oleh komputer atau tidak?"</strong> (decidable vs. undecidable), Kompleksitas Komputasi melangkah lebih jauh dengan mempertanyakan:
+        <div class="highlight-callout">
+          <strong>Core Question:</strong> <em>"Jika suatu masalah dapat diselesaikan (decidable), seberapa efisien masalah tersebut dapat diselesaikan ketika ukuran input <strong> n </strong> tumbuh semakin besar?"</em>
+        </div>
+
+        <div class="classes-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+          <div class="class-card class-p">
+            <h3>Kompleksitas Waktu <span class="class-tag">TIME(f(n))</span></h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              Jumlah langkah dasar atau <strong>transisi state pada Mesin Turing</strong> dieksekusi sebelum mesin berhenti (halt) pada input string sepanjang <code>n</code>.
+            </p>
+          </div>
+          <div class="class-card class-lavender-light" style="background-color: var(--lavender-light);">
+            <h3>Kompleksitas Ruang <span class="class-tag">SPACE(f(n))</span></h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">
+              Jumlah maksimum <strong> pita (tape cells) Mesin Turing </strong> atau slot memori yang digunakan selama proses komputasi pada input sepanjang <code>n</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+          SECTION 3.2: HOW TO MEASURE IT?
+          ========================================================= -->
+      <section class="material-section topic-card" id="sec2">
+        <span class="section-badge">PART 2</span>
+        <h2>Bagaimana cara mengukur kompleksitas komputasi?</h2>
+        <p>
+          Karena kecepatan perangkat keras dan bahasa pemrograman bervariasi, para ilmuwan komputer mengukur kompleksitas menggunakan <strong>analisis asimtotik yang tidak bergantung pada mesin</strong> sebagai fungsi dari panjang input <code>n = |w|</code>, dengan umumnya berfokus pada <strong>Kompleksitas Kasus Terburuk</strong>.
+        </p>
+
+        <div class="table-responsive">
+          <table class="pixel-table">
+            <thead>
+              <tr>
+                <th>Notasi</th>
+                <th>Nama</th>
+                <th>Pengertian</th>
+                <th>Contoh Jenis Pertumbuhan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>O(g(n))</strong></td>
+                <td>Big-O (Upper Bound)</td>
+                <td>Algoritme tumbuh <em>tidak lebih cepat</em> daripada <code>c &middot; g(n)</code> untuk <code>n</code> yang besar (Kasus Terburuk).
+                <td><code>O(1)</code>, <code>O(n log n)</code>, <code>O(n&sup2;)</code></td>
+              </tr>
+              <tr>
+                <td><strong>&Omega;(g(n))</strong></td>
+                <td>Big-Omega (Lower Bound)</td>
+                <td>Algoritme memerlukan <em>setidaknya</em> <code>c &middot; g(n)</code> sumber daya (Batas Terbaik / Minimum).
+                <td><code>&Omega;(n)</code>untuk membaca input</td>
+              </tr>
+              <tr>
+                <td><strong>&Theta;(g(n))</strong></td>
+                <td>Big-Theta (Tight Bound)</td>
+                <td>Dibatasi secara asimtotik oleh <code>g(n)</code>, baik dari atas maupun dari bawah.</td>
+                <td><code>&Theta;(n&sup2;)</code> in standard matrix addition</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Complexity Growth Visualizer -->
+        <div class="simulator-box">
+          <h3 style="font-family: var(--font-pixel); font-size: 1rem; margin-bottom: 0.3rem;">
+            &#9881; Simulator Tingkat Pertumbuhan Interaktif
+          </h3>
+          <p style="font-size: 0.88rem; margin-bottom: 0.5rem;">
+            Geser penggeser untuk mengubah ukuran masukan <strong>n</strong> dan bandingkan pertumbuhan yang dapat ditangani (polinomial) dengan pertumbuhan yang tidak dapat ditangani (eksponensial):
+          </p>
+
+          <div class="slider-row">
+            <label for="nSlider" style="font-family: var(--font-pixel); font-size: 0.85rem;">
+              Input Size (n) = <span id="nValue" style="background: var(--pink); padding: 2px 8px; border: 2px solid var(--crimson); border-radius: 6px;">8</span>
+            </label>
+            <input type="range" id="nSlider" min="2" max="16" value="8" oninput="updateBars(this.value)" />
+          </div>
+
+          <div class="bar-chart" id="growthBars"></div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+          SECTION 3.3: RELATION TO FORMAL LANGUAGE & AUTOMATA
+          ========================================================= -->
+      <section class="material-section topic-card" id="sec3">
+        <span class="section-badge">PART 3</span>
+        <h2>Bagaimana kaitannya dengan Bahasa Formal & Automata?</h2>
+        <p>
+          Dalam <strong>Teori Bahasa Formal dan Automata</strong>, setiap masalah komputasi dirumuskan sebagai <strong>Masalah Pengenalan Bahasa (Masalah Keputusan)</strong>: diberikan suatu alfabet &Sigma;, sebuah bahasa <code>L &sube; &Sigma;*</code>, dan sebuah untai masukan <code>w</code>, tentukan apakah <code>w &isin; L</code>.
+        </p>
+        <p>
+          <strong>Hierarki Chomsky</strong> untuk model-model automata berkaitan secara langsung dengan sumber daya komputasi (waktu dan memori) yang diperlukan untuk mengenali suatu bahasa formal:
+        </p>
+
+        <div class="table-responsive">
+          <table class="pixel-table">
+            <thead>
+              <tr>
+                <th>Automaton Model</th>
+                <th>Kelas Bahasa</th>
+                <th>Kompleksitas Ruang &amp; </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Finite Automata (DFA / NFA)</strong></td>
+                <td>Regular Languages</td>
+                <td><strong>Ruang O(1)</strong> (status tetap, tanpa pita tambahan) & <strong>Waktu Nyata O(n)</strong> (satu kali pemrosesan untuk setiap simbol).</td>
+              </tr>
+              <tr>
+                <td><strong>Pushdown Automata (PDA)</strong></td>
+                <td>Context-Free Languages (CFL)</td>
+                <td><strong>Ruang Stack O(n)</strong>; CFL deterministik berjalan dalam waktu <strong>O(n)</strong>, sedangkan CFL umum memerlukan waktu <strong>O(n³)</strong> (algoritme CYK).</td>
+              </tr>
+              <tr>
+                <td><strong>Linear Bounded Automaton (LBA)</strong></td>
+                <td>Context-Sensitive Languages</td>
+                <td><strong>Ruang O(n)</strong> (pita yang dibatasi secara ketat oleh panjang masukan) &rarr; bersesuaian dengan kelas <strong>PSPACE / NSPACE(n)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Turing Machine (DTM / NTM)</strong></td>
+                <td>Recursively Enumerable / Decidable</td>
+                <td>Pita baca/tulis tak terbatas; berfungsi sebagai tolok ukur matematis formal yang mendefinisikan <strong>P, NP, dan EXPTIME</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="highlight-callout">
+          <strong>Automata Deterministik vs. Non-Deterministik:</strong> Meskipun NFA dan DFA memiliki kekuatan komputasi yang persis sama (keduanya mengenali Bahasa Reguler), dalam konteks Mesin Turing, penambahan sifat non-deterministik (NTM vs. DTM) memunculkan pertanyaan terbuka yang paling terkenal dalam ilmu komputer: <strong>Apakah P = NP?</strong>
+        </div>
+      </section>
+
+      <!-- =========================================================
+          SECTION 3.4: PROBLEM CLASSES (P, NP, NP-HARD, NP-COMPLETE)
+          ========================================================= -->
+      <section class="material-section topic-card" id="sec4">
+        <span class="section-badge">PART 4</span>
+        <h2>Kelas Permasalahan: P, NP, NP-Hard &amp; NP-Complete</h2>
+        <p>
+          Kelas kompleksitas mengelompokkan masalah keputusan berdasarkan bagaimana kebutuhan sumber dayanya berskala pada Mesin Turing Deterministik maupun Non-Deterministik :
+        </p>
+
+        <!-- Visual Diagram (Assuming P != NP) -->
+        <div class="diagram-container">
+          <svg width="100%" height="230" viewBox="0 0 560 230" style="max-width: 540px;">
+            <!-- NP-Hard Region (Top Overlapping Oval) -->
+            <ellipse cx="280" cy="82" rx="150" ry="68" fill="#dcd7fa" stroke="#930500" stroke-width="3" stroke-dasharray="6,4"/>
+            <text x="280" y="38" text-anchor="middle" font-family="Silkscreen, monospace" font-size="14" fill="#930500" font-weight="bold">NP-HARD</text>
+            <text x="280" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#930500">(Sama sulitnya dengan masalah tersulit di NP.)</text>
+
+            <!-- NP Region (Bottom Overlapping Oval) -->
+            <ellipse cx="280" cy="148" rx="170" ry="72" fill="#fae1e6" fill-opacity="0.82" stroke="#930500" stroke-width="3"/>
+            <text x="155" y="155" text-anchor="middle" font-family="Silkscreen, monospace" font-size="14" fill="#930500" font-weight="bold">NP</text>
+
+            <!-- Intersection: NP-Complete -->
+            <rect x="195" y="84" width="170" height="36" rx="10" fill="#F2AEBC" stroke="#930500" stroke-width="2.5"/>
+            <text x="280" y="106" text-anchor="middle" font-family="Silkscreen, monospace" font-size="12" fill="#930500" font-weight="bold">NP-COMPLETE</text>
+
+            <!-- P Region inside NP -->
+            <ellipse cx="280" cy="172" rx="85" ry="34" fill="#FFF8E7" stroke="#930500" stroke-width="2.5"/>
+            <text x="280" y="177" text-anchor="middle" font-family="Silkscreen, monospace" font-size="14" fill="#930500" font-weight="bold">P</text>
+          </svg>
+          <p style="font-size: 0.82rem; margin: 0.3rem 0 0; font-family: var(--font-mono);">
+            Diagram Euler untuk Kelas Kompleksitas (berdasarkan hipotesis yang diperkirakan secara luas bahwa P ≠ NP)
+          </p>
+        </div>
+
+        <!-- 4 Detailed Cards -->
+        <div class="classes-grid">
+          <!-- Class P -->
+          <div class="class-card class-p">
+            <h3>P <span class="class-tag">Polynomial Time</span></h3>
+            <p style="font-size: 0.9rem;">
+              Himpunan masalah keputusan yang dapat diselesaikan oleh <strong>Mesin Turing Deterministik (DTM)</strong> dalam waktu polinomial <code>O(n<sup>k</sup>)</code>. Kategori ini dianggap <em>dapat ditangani</em> (dapat diselesaikan secara efisien).
+            </p>
+            <p style="font-size: 0.84rem; margin-bottom: 0; font-family: var(--font-mono);">
+              <strong>Contoh:</strong> Shortest Path (Dijkstra), Sorting, DFA Membership.
+            </p>
+          </div>
+
+          <!-- Class NP -->
+          <div class="class-card class-np">
+            <h3>NP <span class="class-tag">Nondeterministic P</span></h3>
+            <p style="font-size: 0.9rem;">
+              Masalah yang dapat diselesaikan dalam waktu polinomial oleh <strong>Mesin Turing Non-Deterministik (NTM)</strong>—atau dengan kata lain, setiap usulan solusi ("sertifikat") dapat <strong>diverifikasi dalam waktu polinomial</strong> oleh Mesin Turing Deterministik (DTM). Catatan: <code>P ⊆ NP</code>.
+            </p>
+            <p style="font-size: 0.84rem; margin-bottom: 0; font-family: var(--font-mono);">
+              <strong>Contoh:</strong> Sudoku, Integer Factorization, Graph Isomorphism.
+            </p>
+          </div>
+
+          <!-- Class NP-Hard -->
+          <div class="class-card class-nphard">
+            <h3>NP-Hard <span class="class-tag">Hardest Bound</span></h3>
+            <p style="font-size: 0.9rem;">
+              Suatu masalah <code>H</code> dikatakan NP-Hard jika <strong>setiap masalah <code>L</code> yang termasuk dalam <code>NP</code></strong> dapat direduksi menjadi <code>H</code> dalam waktu polinomial (<code>L &le;<sub>p</sub> H</code>). Masalah-masalah NP-Hard <em>tidak</em> harus termasuk dalam <code>NP</code> (bahkan mungkin saja tidak dapat diputuskan/<em>undecidable</em>).
+            </p>
+            <p style="font-size: 0.84rem; margin-bottom: 0; font-family: var(--font-mono);">
+              <strong>Contoh:</strong> Halting Problem, Traveling Salesperson (Optimization).
+            </p>
+          </div>
+
+          <!-- Class NP-Complete -->
+          <div class="class-card class-npcomplete">
+            <h3>NP-Complete <span class="class-tag">NP &cap; NP-Hard</span></h3>
+            <p style="font-size: 0.9rem;">
+              Masalah tersulit di dalam NP. Suatu bahasa <code>C</code> adalah NP-Lengkap jika: (1) <code>C &isin; NP</code>, dan (2) <code>C</code> adalah <strong>NP-Hard</strong>. Menemukan algoritma polinomial untuk satu menyelesaikan semua NP!
+            </p>
+            <p style="font-size: 0.84rem; margin-bottom: 0; font-family: var(--font-mono);">
+              <strong>Contoh:</strong> Boolean Satisfiability (3-SAT), Hamiltonian Cycle, Subset Sum.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Navigation -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <a href="#video-sectiom" class="btn-pixel btn-pink">&larr; Back to Video Showcase</a>
+        <a href="#home" class="btn-pixel">Return to Page 01 &uarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>Terima Kasih sudah membaca sampai akhir, love u all</p>
+  </footer>
+
+  <script>
+    // Topic Filter Tabs
+    function filterTopic(sectionId, btn) {
+      document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.topic-card').forEach(sec => {
+        if (sectionId === 'all' || sec.id === sectionId) {
+          sec.style.display = 'block';
+        } else {
+          sec.style.display = 'none';
+        }
+      });
+    }
+
+    // Interactive Complexity Bar Simulator
+    function updateBars(nVal) {
+      const n = parseInt(nVal, 10);
+      document.getElementById('nValue').textContent = n;
+
+      const metrics = [
+        { label: 'O(log n)', val: Math.max(1, Math.round(Math.log2(n))), color: '#9588EA' },
+        { label: 'O(n)',     val: n, color: '#9588EA' },
+        { label: 'O(n²)',    val: n * n, color: '#F2AEBC' },
+        { label: 'O(2ⁿ)',    val: Math.pow(2, n), color: '#930500' }
+      ];
+
+      const maxVal = Math.pow(2, 16); // Scale reference
+      const container = document.getElementById('growthBars');
+
+      container.innerHTML = metrics.map(m => {
+        // Visual percentage scaled cleanly so small bars stay visible
+        const pct = Math.min(100, Math.max(3, (Math.log10(m.val + 1) / Math.log10(maxVal + 1)) * 100));
+        return `
+          <div class="bar-row">
+            <strong>${m.label}</strong>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: ${pct}%; background-color: ${m.color};"></div>
+            </div>
+            <span>${m.val.toLocaleString()} ops</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Initialize bars on load
+    updateBars(8);
+
+        // Otomatis geser class "active" di navbar saat diklik & saat di-scroll
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    // 1. Pindah warna langsung saat menu diklik
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+
+    // 2. Pindah warna otomatis saat halaman di-scroll
+    window.addEventListener('scroll', () => {
+      let currentId = '';
+
+      navLinks.forEach(link => {
+        const targetId = link.getAttribute('href');
+        if (targetId && targetId.startsWith('#')) {
+          const section = document.querySelector(targetId);
+          if (section) {
+            const sectionTop = section.offsetTop - 150;
+            if (window.scrollY >= sectionTop) {
+              currentId = targetId;
+            }
+          }
+        }
+      });
+
+      if (currentId) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === currentId) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
